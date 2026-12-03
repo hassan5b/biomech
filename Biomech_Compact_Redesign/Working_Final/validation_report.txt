@@ -1,0 +1,8 @@
+compact_Servo Motor (SG90)-6 max transform difference=3.77475828372553E-15
+compact_Servo Motor (SG90)-3 max transform difference=3.77475828372553E-15
+compact_Servo Motor (SG90)-2 max transform difference=3.77475828372553E-15
+compact_Servo Motor (SG90)-1 max transform difference=3.77475828372553E-15
+compact_Servo Motor (SG90)-4 max transform difference=3.77475828372553E-15
+compact_Servo Motor (SG90)-5 max transform difference=3.77475828372553E-15
+interferences=0
+save=True errors=0 warnings=0

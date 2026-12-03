@@ -1,0 +1,8 @@
+# PlatformIO build and test artifacts
+.pio/
+
+# SolidWorks lock files
+~$*
+
+# Local driver logs
+/NVIDIA Corporation/

@@ -1,0 +1,4 @@
+# Preserve CAD exports and the archived firmware snapshot byte for byte.
+*.[sS][tT][eE][pP] -text
+*.[sS][tT][lL] -text
+code/backup/pca9685-before-local-web/** -text

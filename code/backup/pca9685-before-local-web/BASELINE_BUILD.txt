@@ -1,0 +1,3 @@
+esp32dev-pca9685 baseline build before edits: SUCCESS
+Espressif32 6.10.0 / Arduino-ESP32 2.0.17 / Adafruit PWM Servo Driver 3.0.3
+RAM 22016/327680 bytes; flash 293173/1310720 bytes.

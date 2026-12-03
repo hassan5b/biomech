@@ -1,0 +1,14 @@
+C:\Users\Thebl\Desktop\biomech\Biomech_Compact_Redesign\Working_Final\compact_815 Servo Driver 16 Channel.step.SLDASM | exists=True | within working folder=True
+C:\Users\Thebl\Desktop\biomech\Biomech_Compact_Redesign\Working_Final\compact_Board_1.step.SLDPRT | exists=True | within working folder=True
+C:\Users\Thebl\Desktop\biomech\Biomech_Compact_Redesign\Working_Final\compact_PCA9685_1.step.SLDPRT | exists=True | within working folder=True
+C:\Users\Thebl\Desktop\biomech\Biomech_Compact_Redesign\Working_Final\compact_10K_2.step.SLDPRT | exists=True | within working folder=True
+C:\Users\Thebl\Desktop\biomech\Biomech_Compact_Redesign\Working_Final\compact_TERMBLOCK_1X2-3.5MM_1.step.SLDPRT | exists=True | within working folder=True
+C:\Users\Thebl\Desktop\biomech\Biomech_Compact_Redesign\Working_Final\compact_AOD417_1.step.SLDPRT | exists=True | within working folder=True
+C:\Users\Thebl\Desktop\biomech\Biomech_Compact_Redesign\Working_Final\compact_GREEN_1.step.SLDPRT | exists=True | within working folder=True
+C:\Users\Thebl\Desktop\biomech\Biomech_Compact_Redesign\Working_Final\compact_470_1.step.SLDPRT | exists=True | within working folder=True
+C:\Users\Thebl\Desktop\biomech\Biomech_Compact_Redesign\Working_Final\compact_3X04_1.step.SLDPRT | exists=True | within working folder=True
+C:\Users\Thebl\Desktop\biomech\Biomech_Compact_Redesign\Working_Final\compact_10K_1_1.step.SLDPRT | exists=True | within working folder=True
+C:\Users\Thebl\Desktop\biomech\Biomech_Compact_Redesign\Working_Final\compact_Servo Motor (SG90).SLDPRT | exists=True | within working folder=True
+C:\Users\Thebl\Desktop\biomech\Biomech_Compact_Redesign\Working_Final\case_compact_v1.SLDPRT | exists=True | within working folder=True
+C:\Users\Thebl\Desktop\biomech\Biomech_Compact_Redesign\Working_Final\PCA9685_compact.SLDPRT | exists=True | within working folder=True
+C:\Users\Thebl\Desktop\biomech\Biomech_Compact_Redesign\Working_Final\ESP32_compact.SLDPRT | exists=True | within working folder=True

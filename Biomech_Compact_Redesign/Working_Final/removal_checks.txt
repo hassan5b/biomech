@@ -1,0 +1,13 @@
+Discrete board removal checks against case; screws and cables absent. Not a continuous swept-volume proof.
+PCA9685 vertical lift mm=1 interference mm3=0
+PCA9685 vertical lift mm=2 interference mm3=0
+PCA9685 vertical lift mm=5 interference mm3=0
+PCA9685 vertical lift mm=15 interference mm3=0
+PCA9685 vertical lift mm=30 interference mm3=0
+PCA9685 vertical lift mm=60 interference mm3=0
+ESP32 withdrawal along board normal mm=1 interference mm3=0
+ESP32 withdrawal along board normal mm=2 interference mm3=0
+ESP32 withdrawal along board normal mm=5 interference mm3=0
+ESP32 withdrawal along board normal mm=15 interference mm3=0
+ESP32 withdrawal along board normal mm=30 interference mm3=0
+ESP32 withdrawal along board normal mm=60 interference mm3=0

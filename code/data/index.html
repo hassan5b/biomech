@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Braille Display</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell">
+      <h1>Braille Display</h1>
+      <dl class="connection" aria-label="Device status">
+        <div><dt>ESP32</dt><dd id="esp-status" data-tone="waiting">Waiting</dd></div>
+        <div><dt>WebSocket</dt><dd id="socket-status" data-tone="waiting">Connecting</dd></div>
+        <div><dt>PCA9685</dt><dd id="pca-status" data-tone="waiting">Unknown</dd></div>
+        <div><dt>Firmware</dt><dd id="firmware-version">—</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="notice" id="control-notice" hidden>
+      <span id="control-note"></span>
+      <button id="claim" type="button" hidden>Take control</button>
+    </div>
+    <div class="layout">
+      <section class="panel input-panel" aria-labelledby="text-title">
+        <h2 id="text-title">Text input</h2>
+        <label for="text">Text to display</label>
+        <textarea id="text" rows="8" placeholder="Type or paste text" aria-describedby="text-hint count validation" spellcheck="false"></textarea>
+        <div class="row text-meta"><p id="text-hint">Letters, numbers, punctuation, and six-dot Braille.</p><output id="count" for="text">0 cells</output></div>
+        <p id="validation" class="error" role="status" hidden></p>
+        <div class="row input-actions">
+          <div class="buttons">
+            <button id="queue" type="button" disabled>Queue text</button>
+            <button id="start-text" class="primary" type="button" disabled>Start text</button>
+            <button id="clear-text" class="quiet" type="button">Clear text</button>
+          </div>
+        </div>
+        <div class="file">
+          <label for="file">Load a text file</label>
+          <input id="file" type="file" accept=".txt,text/plain">
+        </div>
+      </section>
+
+      <section class="panel cell-panel" aria-labelledby="cell-title">
+        <div class="row heading-row">
+          <h2 id="cell-title">Braille cell</h2>
+          <span class="play-state" id="playback-state" data-tone="waiting">Offline</span>
+        </div>
+        <div class="cell-view">
+          <div class="dot-grid" aria-hidden="true">
+            <span data-dot="1">1</span><span data-dot="4">4</span>
+            <span data-dot="2">2</span><span data-dot="5">5</span>
+            <span data-dot="3">3</span><span data-dot="6">6</span>
+          </div>
+          <dl class="cell-details">
+            <div><dt>Current cell</dt><dd id="character">—</dd></div>
+            <div id="transition-target" hidden><dt>Transition target</dt><dd id="target-character">—</dd></div>
+            <div><dt>Raised dots</dt><dd id="pattern">Unknown</dd></div>
+          </dl>
+        </div>
+        <div class="row progress-label">
+          <label for="progress">Playback progress</label>
+          <span id="progress-text">0 of 0</span>
+        </div>
+        <progress id="progress" value="0" max="1" aria-describedby="progress-text"></progress>
+      </section>
+
+      <section class="panel playback-panel" aria-labelledby="playback-title">
+        <h2 id="playback-title">Playback</h2>
+        <div class="buttons">
+          <button id="play" class="primary" type="button" disabled>Start queue</button>
+          <button id="pause" type="button" disabled>Pause</button>
+          <button id="resume" type="button" disabled>Resume</button>
+          <button id="next" type="button" disabled>Next cell</button>
+          <button id="stop" class="stop" type="button" disabled>Stop</button>
+          <button id="clear" class="quiet" type="button" disabled>Clear queue</button>
+        </div>
+        <form id="settings" class="settings">
+          <label for="dwell">Dwell (ms)<input id="dwell" type="number" min="300" max="3000" step="1" value="800" required></label>
+          <div id="sweep-settings" class="sweep-settings" hidden>
+            <label for="mode">Transition<select id="mode"><option value="direct">Direct</option><option value="forward">Forward sweep</option><option value="reverse">Reverse sweep</option></select></label>
+            <label for="interval">Dot interval (ms)<input id="interval" type="number" min="20" max="1000" step="1" value="120" required disabled></label>
+          </div>
+          <button id="save-settings" type="submit" disabled>Apply timing</button>
+        </form>
+      </section>
+
+      <section class="panel manual-panel" aria-labelledby="manual-title">
+        <h2 id="manual-title">Manual test</h2>
+        <label for="letter">Letter</label>
+        <div class="buttons">
+          <select id="letter" aria-label="Letter"></select>
+          <button id="show-letter" type="button" disabled>Display</button>
+          <button id="blank" type="button" disabled>Blank</button>
+        </div>
+        <fieldset id="pattern-picker" class="pattern-picker" hidden>
+          <legend>Choose dots</legend>
+          <div class="pattern-tools">
+            <div class="dot-grid" id="pattern-dots">
+              <button type="button" data-pick="1" aria-label="Dot 1" aria-pressed="false">1</button>
+              <button type="button" data-pick="4" aria-label="Dot 4" aria-pressed="false">4</button>
+              <button type="button" data-pick="2" aria-label="Dot 2" aria-pressed="false">2</button>
+              <button type="button" data-pick="5" aria-label="Dot 5" aria-pressed="false">5</button>
+              <button type="button" data-pick="3" aria-label="Dot 3" aria-pressed="false">3</button>
+              <button type="button" data-pick="6" aria-label="Dot 6" aria-pressed="false">6</button>
+            </div>
+            <div class="pattern-actions">
+              <output id="pattern-selection" aria-live="polite">Blank</output>
+              <button id="show-pattern" type="button" disabled>Display pattern</button>
+              <button id="insert-pattern" type="button">Insert in text</button>
+            </div>
+          </div>
+        </fieldset>
+      </section>
+    </div>
+    <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>

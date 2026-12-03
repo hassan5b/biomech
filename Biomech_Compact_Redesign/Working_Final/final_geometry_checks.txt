@@ -1,0 +1,9 @@
+Final solid body count=1
+Final bounds m=-0.042,-0.012,-0.052,0.042,0.05,0.052
+Final material volume mm3=80551.122175894
+Original material volume mm3=83044.5494819392
+Servo section original material removed mm3=-6.7762635780344E-12
+Forearm/base original material removed mm3=1.35525271560688E-11
+save=True errors=0 warnings=0
+Final STL export=True errors=0 warnings=0
+save=True errors=0 warnings=0

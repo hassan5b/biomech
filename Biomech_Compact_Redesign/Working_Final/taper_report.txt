@@ -1,0 +1,4 @@
+cut=Electronics rear taper 30deg
+Right sloped perimeter rail
+Left sloped perimeter rail
+save=True errors=0 warnings=0 STL=True err=0

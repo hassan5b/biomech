@@ -1,0 +1,17 @@
+{
+  "triangles": 13602,
+  "degenerate_triangles": 0,
+  "nonmanifold_or_boundary_edges": 0,
+  "bounds": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      84.0,
+      62.0,
+      104.0
+    ]
+  ]
+}
